@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_ilce_tree" model="ir.ui.view">
+        <field name="name">teslimat.ilce.tree</field>
+        <field name="model">teslimat.ilce</field>
+        <field name="arch" type="xml">
+            <tree string="İlçeler">
+                <field name="name"/>
+                <field name="sehir_id"/>
+                <field name="yaka_tipi"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_ilce_form" model="ir.ui.view">
+        <field name="name">teslimat.ilce.form</field>
+        <field name="model">teslimat.ilce</field>
+        <field name="arch" type="xml">
+            <form string="İlçe">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sehir_id"/>
+                        </group>
+                        <group>
+                            <field name="yaka_tipi" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Gün-İlçe Eşleştirmeleri">
+                            <field name="gun_ilce_ids">
+                                <tree>
+                                    <field name="gun_id"/>
+                                    <field name="tarih"/>
+                                    <field name="maksimum_teslimat"/>
+                                    <field name="aktif"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_ilce_search" model="ir.ui.view">
+        <field name="name">teslimat.ilce.search</field>
+        <field name="model">teslimat.ilce</field>
+        <field name="arch" type="xml">
+            <search string="İlçeler">
+                <field name="name"/>
+                <field name="sehir_id"/>
+                <field name="yaka_tipi"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_ilce" model="ir.actions.act_window">
+        <field name="name">İlçeler</field>
+        <field name="res_model">teslimat.ilce</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yeni ilçe oluştur
+            </p>
+        </field>
+    </record>
+</odoo>
+

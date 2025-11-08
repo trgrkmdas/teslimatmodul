@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Günler -->
+        <record id="teslimat_gun_pazartesi" model="teslimat.gun">
+            <field name="name">Pazartesi</field>
+            <field name="sequence">1</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_sali" model="teslimat.gun">
+            <field name="name">Salı</field>
+            <field name="sequence">2</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_carsamba" model="teslimat.gun">
+            <field name="name">Çarşamba</field>
+            <field name="sequence">3</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_persembe" model="teslimat.gun">
+            <field name="name">Perşembe</field>
+            <field name="sequence">4</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_cuma" model="teslimat.gun">
+            <field name="name">Cuma</field>
+            <field name="sequence">5</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_cumartesi" model="teslimat.gun">
+            <field name="name">Cumartesi</field>
+            <field name="sequence">6</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+        <record id="teslimat_gun_pazar" model="teslimat.gun">
+            <field name="name">Pazar</field>
+            <field name="sequence">7</field>
+            <field name="gunluk_maksimum_teslimat">50</field>
+        </record>
+
+        <!-- Varsayılan Araçlar -->
+        <record id="teslimat_arac_anadolu" model="teslimat.arac">
+            <field name="name">ANADOLU</field>
+            <field name="kapasite">7</field>
+            <field name="durum">aktif</field>
+        </record>
+        <record id="teslimat_arac_avrupa" model="teslimat.arac">
+            <field name="name">AVRUPA</field>
+            <field name="kapasite">7</field>
+            <field name="durum">aktif</field>
+        </record>
+    </data>
+</odoo>
+

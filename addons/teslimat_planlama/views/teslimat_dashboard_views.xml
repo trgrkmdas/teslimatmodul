@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_dashboard_form" model="ir.ui.view">
+        <field name="name">teslimat.dashboard.form</field>
+        <field name="model">teslimat.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Teslimat Ana Sayfa" create="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" options="{'no_create': True, 'no_open': True}" 
+                                   placeholder="Teslimat belgesi oluşturmak için sipariş seçin..."/>
+                            <field name="arac_id"/>
+                            <field name="ilce_id" placeholder="Opsiyonel - Küçük araçlar için"/>
+                        </group>
+                        <group>
+                            <button name="action_yenile" string="Yenile" type="object" class="oe_highlight"/>
+                            <button name="action_teslimat_olustur" string="Teslimat Oluştur" type="object" 
+                                    class="oe_highlight" 
+                                    attrs="{'invisible': [('sale_order_id', '=', False)]}"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Müşteri Bilgileri -->
+                    <group attrs="{'invisible': [('sale_order_id', '=', False)]}">
+                        <field name="musteri_bilgileri" nolabel="1"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Tarih Bazlı Kapasite">
+                            <field name="kapasite_bilgileri" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_teslimat_dashboard" model="ir.actions.act_window">
+        <field name="name">Ana Sayfa</field>
+        <field name="res_model">teslimat.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'form_view_initial_mode': 'edit'}</field>
+    </record>
+</odoo>
+
+

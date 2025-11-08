@@ -1,0 +1,85 @@
+# Python cache ve compiled dosyalar
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+zhl/
+venv/
+env/
+ENV/
+.venv/
+
+# Odoo specific
+odoo/filestore/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Translation files (çok fazla dosya var - 15791 .po dosyası)
+*.po
+*.pot
+
+# Binary ve media dosyalar
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.pdf
+*.zip
+*.tar
+*.gz
+
+# Node modules
+node_modules/
+package-lock.json
+
+# IDE ve editor dosyaları
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test ve coverage
+.coverage
+.pytest_cache/
+.tox/
+htmlcov/
+
+# Documentation build
+_build/
+doc/_build/
+
+# Windows specific
+*.exe
+*.bat
+Thumbs.db
+Desktop.ini
+
+# Log dosyaları
+*.log
+odoo_output.txt
+odoo_error.txt
+
+# Git
+.git/
+
+# Sphinx
+_build/
+
+# Debian packaging
+debian/
+
+# Setup ve installation dosyaları
+setup/win32/
+install/
+

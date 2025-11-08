@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_belgesi_tree" model="ir.ui.view">
+        <field name="name">teslimat.belgesi.tree</field>
+        <field name="model">teslimat.belgesi</field>
+        <field name="arch" type="xml">
+            <tree string="Teslimat Belgeleri" decoration-success="durum == 'teslim_edildi'" decoration-info="durum == 'taslak'" decoration-warning="durum == 'planlandi'">
+                <field name="name"/>
+                <field name="transfer_id"/>
+                <field name="arac_id"/>
+                <field name="ilce_id"/>
+                <field name="gun_id"/>
+                <field name="tarih"/>
+                <field name="durum" widget="badge" decoration-success="durum == 'teslim_edildi'" decoration-info="durum == 'taslak'" decoration-warning="durum == 'planlandi'"/>
+                <field name="kullanici_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_belgesi_form" model="ir.ui.view">
+        <field name="name">teslimat.belgesi.form</field>
+        <field name="model">teslimat.belgesi</field>
+        <field name="arch" type="xml">
+            <form string="Teslimat Belgesi">
+                <header>
+                    <button name="action_planlandi" string="Planlandı" type="object" class="oe_highlight" attrs="{'invisible': [('durum', '!=', 'taslak')]}"/>
+                    <button name="action_yolda" string="Yolda" type="object" attrs="{'invisible': [('durum', 'not in', ['taslak', 'planlandi'])]}"/>
+                    <button name="action_teslim_edildi" string="Teslim Edildi" type="object" class="oe_highlight" attrs="{'invisible': [('durum', '==', 'teslim_edildi')]}"/>
+                    <button name="action_iptal" string="İptal" type="object" attrs="{'invisible': [('durum', '==', 'iptal')]}"/>
+                    <field name="durum" widget="statusbar" statusbar_visible="taslak,planlandi,yolda,teslim_edildi"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="transfer_id"/>
+                            <field name="tarih"/>
+                        </group>
+                        <group>
+                            <field name="arac_id"/>
+                            <field name="surucu_id" readonly="1"/>
+                            <field name="ilce_id"/>
+                            <field name="gun_id"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group>
+                            <field name="kullanici_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_belgesi_search" model="ir.ui.view">
+        <field name="name">teslimat.belgesi.search</field>
+        <field name="model">teslimat.belgesi</field>
+        <field name="arch" type="xml">
+            <search string="Teslimat Belgeleri">
+                <field name="name"/>
+                <field name="transfer_id"/>
+                <field name="arac_id"/>
+                <field name="ilce_id"/>
+                <field name="tarih"/>
+                <filter string="Taslak" name="taslak" domain="[('durum', '=', 'taslak')]"/>
+                <filter string="Planlandı" name="planlandi" domain="[('durum', '=', 'planlandi')]"/>
+                <filter string="Yolda" name="yolda" domain="[('durum', '=', 'yolda')]"/>
+                <filter string="Teslim Edildi" name="teslim_edildi" domain="[('durum', '=', 'teslim_edildi')]"/>
+                <filter string="Bugün" name="bugun" domain="[('tarih', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="İptal Edilmiş" name="iptal" domain="[('durum', '=', 'iptal')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_belgesi" model="ir.actions.act_window">
+        <field name="name">Teslimat Belgeleri</field>
+        <field name="res_model">teslimat.belgesi</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yeni teslimat belgesi oluştur
+            </p>
+        </field>
+    </record>
+
+    <!-- Sürücüler için özel action: Bugünkü teslimatlar -->
+    <record id="action_teslimat_belgesi_driver" model="ir.actions.act_window">
+        <field name="name">Bugünkü Teslimatlarım</field>
+        <field name="res_model">teslimat.belgesi</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="context">{'search_default_bugun': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Bugünkü teslimatlarınızı görüntüleyin
+            </p>
+        </field>
+    </record>
+</odoo>
+

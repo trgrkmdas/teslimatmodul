@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_gun_tree" model="ir.ui.view">
+        <field name="name">teslimat.gun.tree</field>
+        <field name="model">teslimat.gun</field>
+        <field name="arch" type="xml">
+            <tree string="Günler">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="gunluk_maksimum_teslimat"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_gun_form" model="ir.ui.view">
+        <field name="name">teslimat.gun.form</field>
+        <field name="model">teslimat.gun</field>
+        <field name="arch" type="xml">
+            <form string="Gün">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="gunluk_maksimum_teslimat"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Gün-İlçe Eşleştirmeleri">
+                            <field name="gun_ilce_ids">
+                                <tree>
+                                    <field name="ilce_id"/>
+                                    <field name="tarih"/>
+                                    <field name="maksimum_teslimat"/>
+                                    <field name="aktif"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_gun_search" model="ir.ui.view">
+        <field name="name">teslimat.gun.search</field>
+        <field name="model">teslimat.gun</field>
+        <field name="arch" type="xml">
+            <search string="Günler">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_gun" model="ir.actions.act_window">
+        <field name="name">Günler</field>
+        <field name="res_model">teslimat.gun</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Günler modül yüklendiğinde otomatik oluşturulur
+            </p>
+        </field>
+    </record>
+</odoo>
+

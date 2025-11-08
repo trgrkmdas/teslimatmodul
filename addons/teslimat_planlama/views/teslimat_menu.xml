@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ana Menü -->
+    <menuitem id="menu_teslimat_planlama_root" name="Teslimat Planlama" 
+              sequence="50" web_icon="teslimat_planlama,static/description/icon.png"
+              groups="teslimat_planlama.group_teslimat_user,teslimat_planlama.group_teslimat_driver,teslimat_planlama.group_teslimat_manager"/>
+
+    <!-- Ana Sayfa (Dashboard) -->
+    <menuitem id="menu_teslimat_ana_sayfa" name="Ana Sayfa" 
+              parent="menu_teslimat_planlama_root" 
+              action="action_teslimat_dashboard" sequence="10"
+              groups="teslimat_planlama.group_teslimat_user,teslimat_planlama.group_teslimat_driver,teslimat_planlama.group_teslimat_manager"/>
+
+    <!-- Teslimat Belgeleri -->
+    <menuitem id="menu_teslimat_belgesi" name="Teslimat Belgeleri" 
+              parent="menu_teslimat_planlama_root" 
+              action="action_teslimat_belgesi" sequence="20"
+              groups="teslimat_planlama.group_teslimat_user,teslimat_planlama.group_teslimat_manager"/>
+    
+    <!-- Sürücüler için: Bugünkü Teslimatlar -->
+    <menuitem id="menu_teslimat_belgesi_driver" name="Bugünkü Teslimatlarım" 
+              parent="menu_teslimat_planlama_root" 
+              action="action_teslimat_belgesi_driver" sequence="21"
+              groups="teslimat_planlama.group_teslimat_driver"/>
+
+    <!-- Yapılandırma -->
+    <menuitem id="menu_teslimat_yapilandirma" name="Yapılandırma" 
+              parent="menu_teslimat_planlama_root" sequence="30"/>
+
+    <!-- Araçlar -->
+    <menuitem id="menu_teslimat_arac" name="Araçlar" 
+              parent="menu_teslimat_yapilandirma" 
+              action="action_teslimat_arac" sequence="10"/>
+
+    <!-- Günler -->
+    <menuitem id="menu_teslimat_gun" name="Günler" 
+              parent="menu_teslimat_yapilandirma" 
+              action="action_teslimat_gun" sequence="20"/>
+
+    <!-- Şehirler -->
+    <menuitem id="menu_teslimat_sehir" name="Şehirler" 
+              parent="menu_teslimat_yapilandirma" 
+              action="action_teslimat_sehir" sequence="30"/>
+
+    <!-- İlçeler -->
+    <menuitem id="menu_teslimat_ilce" name="İlçeler" 
+              parent="menu_teslimat_yapilandirma" 
+              action="action_teslimat_ilce" sequence="40"/>
+
+    <!-- Gün-İlçe Eşleştirmeleri -->
+    <menuitem id="menu_teslimat_gun_ilce" name="Gün-İlçe Eşleştirmeleri" 
+              parent="menu_teslimat_yapilandirma" 
+              action="action_teslimat_gun_ilce" sequence="50"/>
+</odoo>
+

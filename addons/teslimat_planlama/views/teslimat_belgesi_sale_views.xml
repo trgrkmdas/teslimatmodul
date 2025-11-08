@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- NOT: Bu view dosyası model yüklendikten SONRA yüklenmelidir -->
+    <!-- İlk upgrade'de bu dosyayı atlayın, model yüklendikten sonra tekrar upgrade edin -->
+    <data>
+    <!-- Sale Order Entegrasyonu - Inherit View -->
+    <record id="view_teslimat_belgesi_form_sale" model="ir.ui.view">
+        <field name="name">teslimat.belgesi.form.sale</field>
+        <field name="model">teslimat.belgesi</field>
+        <field name="inherit_id" ref="teslimat_planlama.view_teslimat_belgesi_form"/>
+        <field name="arch" type="xml">
+            <!-- Sale Order Field Ekle -->
+            <xpath expr="//field[@name='gun_id']" position="after">
+                <field name="sale_order_id" attrs="{'invisible': [('sale_order_id', '=', False)]}"/>
+            </xpath>
+            
+            <!-- Müşteri Bilgileri Notebook Ekle -->
+            <xpath expr="//field[@name='kullanici_id']/../.." position="before">
+                <!-- Müşteri Bilgileri -->
+                <notebook attrs="{'invisible': [('sale_order_id', '=', False)]}">
+                    <page string="Müşteri Bilgileri">
+                        <group>
+                            <group>
+                                <field name="musteri_id" readonly="1"/>
+                                <field name="musteri_adi" readonly="1"/>
+                                <field name="musteri_soyadi" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="musteri_telefon" readonly="1"/>
+                                <field name="musteri_email" readonly="1"/>
+                                <field name="urun_sayisi" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="musteri_adres" readonly="1" nolabel="1" placeholder="Teslimat adresi burada görünecek..."/>
+                        </group>
+                    </page>
+                    <page string="Sipariş Ürünleri">
+                        <field name="sale_order_id" readonly="1" nolabel="1">
+                            <form>
+                                <field name="order_line">
+                                    <tree>
+                                        <field name="product_id"/>
+                                        <field name="name"/>
+                                        <field name="product_uom_qty" string="Miktar"/>
+                                        <field name="price_unit" string="Birim Fiyat"/>
+                                        <field name="price_subtotal" string="Toplam"/>
+                                    </tree>
+                                </field>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

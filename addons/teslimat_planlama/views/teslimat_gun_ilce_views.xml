@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_gun_ilce_tree" model="ir.ui.view">
+        <field name="name">teslimat.gun.ilce.tree</field>
+        <field name="model">teslimat.gun.ilce</field>
+        <field name="arch" type="xml">
+            <tree string="Gün-İlçe Eşleştirmeleri">
+                <field name="name"/>
+                <field name="gun_id"/>
+                <field name="ilce_id"/>
+                <field name="tarih"/>
+                <field name="maksimum_teslimat"/>
+                <field name="aktif"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_gun_ilce_form" model="ir.ui.view">
+        <field name="name">teslimat.gun.ilce.form</field>
+        <field name="model">teslimat.gun.ilce</field>
+        <field name="arch" type="xml">
+            <form string="Gün-İlçe Eşleştirmesi">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="gun_id"/>
+                            <field name="ilce_id"/>
+                            <field name="tarih" placeholder="Boş bırakılırsa genel eşleştirme olur"/>
+                        </group>
+                        <group>
+                            <field name="maksimum_teslimat"/>
+                            <field name="aktif"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_gun_ilce_search" model="ir.ui.view">
+        <field name="name">teslimat.gun.ilce.search</field>
+        <field name="model">teslimat.gun.ilce</field>
+        <field name="arch" type="xml">
+            <search string="Gün-İlçe Eşleştirmeleri">
+                <field name="name"/>
+                <field name="gun_id"/>
+                <field name="ilce_id"/>
+                <filter string="Aktif" name="aktif" domain="[('aktif', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_gun_ilce" model="ir.actions.act_window">
+        <field name="name">Gün-İlçe Eşleştirmeleri</field>
+        <field name="res_model">teslimat.gun.ilce</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yeni gün-ilçe eşleştirmesi oluştur
+            </p>
+        </field>
+    </record>
+</odoo>
+

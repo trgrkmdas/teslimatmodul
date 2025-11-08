@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_sehir_tree" model="ir.ui.view">
+        <field name="name">teslimat.sehir.tree</field>
+        <field name="model">teslimat.sehir</field>
+        <field name="arch" type="xml">
+            <tree string="Şehirler">
+                <field name="name"/>
+                <field name="state_id"/>
+                <field name="country_id"/>
+                <field name="ilce_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_sehir_form" model="ir.ui.view">
+        <field name="name">teslimat.sehir.form</field>
+        <field name="model">teslimat.sehir</field>
+        <field name="arch" type="xml">
+            <form string="Şehir">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                        </group>
+                        <group>
+                            <field name="ilce_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="İlçeler">
+                            <field name="ilce_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="yaka_tipi"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_sehir_search" model="ir.ui.view">
+        <field name="name">teslimat.sehir.search</field>
+        <field name="model">teslimat.sehir</field>
+        <field name="arch" type="xml">
+            <search string="Şehirler">
+                <field name="name"/>
+                <field name="state_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_sehir" model="ir.actions.act_window">
+        <field name="name">Şehirler</field>
+        <field name="res_model">teslimat.sehir</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yeni şehir oluştur
+            </p>
+        </field>
+    </record>
+</odoo>
+

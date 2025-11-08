@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_teslimat_arac_tree" model="ir.ui.view">
+        <field name="name">teslimat.arac.tree</field>
+        <field name="model">teslimat.arac</field>
+        <field name="arch" type="xml">
+            <tree string="Araçlar">
+                <field name="name"/>
+                <field name="surucu_id"/>
+                <field name="kapasite"/>
+                <field name="durum" widget="badge" decoration-success="durum == 'aktif'" decoration-info="durum == 'bakimda'" decoration-danger="durum == 'kapali'"/>
+                <field name="aktif" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_teslimat_arac_form" model="ir.ui.view">
+        <field name="name">teslimat.arac.form</field>
+        <field name="model">teslimat.arac</field>
+        <field name="arch" type="xml">
+            <form string="Araç">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="surucu_id"/>
+                        </group>
+                        <group>
+                            <field name="kapasite" groups="teslimat_planlama.group_teslimat_manager"/>
+                            <field name="durum"/>
+                            <field name="aktif" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Teslimat Belgeleri">
+                            <field name="belge_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="tarih"/>
+                                    <field name="ilce_id"/>
+                                    <field name="durum" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_teslimat_arac_search" model="ir.ui.view">
+        <field name="name">teslimat.arac.search</field>
+        <field name="model">teslimat.arac</field>
+        <field name="arch" type="xml">
+            <search string="Araçlar">
+                <field name="name"/>
+                <field name="surucu_id"/>
+                <filter string="Aktif" name="aktif" domain="[('aktif', '=', True), ('durum', '=', 'aktif')]"/>
+                <filter string="Bakımda" name="bakimda" domain="[('durum', '=', 'bakimda')]"/>
+                <filter string="Kapalı" name="kapali" domain="[('durum', '=', 'kapali')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_teslimat_arac" model="ir.actions.act_window">
+        <field name="name">Araçlar</field>
+        <field name="res_model">teslimat.arac</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Yeni araç oluştur
+            </p>
+        </field>
+    </record>
+</odoo>
+

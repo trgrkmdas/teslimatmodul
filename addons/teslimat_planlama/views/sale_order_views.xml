@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sale Order Form View - Teslimat Belgesi Butonu -->
+    <record id="view_order_form_teslimat" model="ir.ui.view">
+        <field name="name">sale.order.form.teslimat</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Smart Button Ekle -->
+            <xpath expr="//header" position="inside">
+                <button name="action_teslimat_belgesi_olustur" string="Teslimat Belgesi Oluştur" type="object" 
+                        class="oe_highlight" 
+                        attrs="{'invisible': [('state', 'in', ['draft', 'cancel']), ('teslimat_belgesi_count', '>', 0)]}"/>
+                <button name="action_view_teslimat_belgesi" string="Teslimat Belgeleri" type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-truck"
+                        attrs="{'invisible': [('teslimat_belgesi_count', '=', 0)]}">
+                    <field name="teslimat_belgesi_count" widget="statinfo" string="Teslimat"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

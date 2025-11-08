@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_picking_form_teslimat" model="ir.ui.view">
+        <field name="name">stock.picking.form.teslimat</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_teslimat_olustur" string="🚛 Teslimat Oluştur" type="object" class="oe_highlight" 
+                        attrs="{'invisible': [('state', 'in', ['done', 'cancel'])], 'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="after">
+                <group string="Teslimat Belgeleri" col="4">
+                    <field name="teslimat_belgesi_count" widget="statinfo" string="Teslimat Belgeleri"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Teslimat Belgeleri" name="teslimat_belgesi">
+                    <field name="teslimat_belgesi_ids">
+                        <tree>
+                            <field name="name"/>
+                            <field name="arac_id"/>
+                            <field name="ilce_id"/>
+                            <field name="tarih"/>
+                            <field name="durum" widget="badge"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
